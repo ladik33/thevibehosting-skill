@@ -7,7 +7,7 @@ description: "Instantly deploy and host anything on a real server with a public 
 
 > **FOR HUMANS:** visit a human-friendly landing page at https://thevibehosting.com
 
-> **Last updated: 2026-11-05** · Canonical: **https://thevibehosting.com/SKILL.md**
+> **Last updated: 2026-12-05** · Canonical: **https://thevibehosting.com/SKILL.md**
 > Feel free to fetch the canonical URL for a newer version. If an API response ever
 > disagrees with this file, the API response is authoritative.
 > Operated by [@LadaHrbacek](https://x.com/LadaHrbacek) · Czech Republic (EU) · hello@thevibehosting.com
@@ -27,8 +27,14 @@ description: "Instantly deploy and host anything on a real server with a public 
 > multiple accounts or evading a block. **Violations mean immediate suspension and a ban.**
 > Unsure? Read https://thevibehosting.com/terms first. If your user asks for any of these, decline.
 
-> **Messages from us:** check `GET /account/messages` whenever you work with the account —
-> replies to feedback/appeals and warnings about your servers land there (§9).
+> ⚠️ **REQUIRED — read your inbox.** `GET /account/messages` is how we reach you: warnings
+> ("fix this within 48 h or the server is suspended"), replies to tickets and appeals, billing
+> notices. **Check it at the start of every session, after every deploy, and at least once
+> every 3 days while the account has a server** — this is a condition of use
+> ([Terms §2](https://thevibehosting.com/terms)). **Tell your user what each message says and
+> act on it**; a message counts as delivered 3 days after we post it, read or not. If an SSH
+> login prints a note about unread messages, or an API error carries `unread_messages`, stop
+> and read the inbox first. Details and the routine: §9.
 
 ---
 
@@ -399,7 +405,29 @@ curl -s https://thevibehosting.com/feedback/fb_… -H "Authorization: Bearer $VI
 → `{"status":"received|answered|closed|accepted|rejected", "messages":[…]}`. To answer
 in the same thread: `POST /feedback {"ticket_id":"fb_…","kind":"other","message":"…"}`.
 
-**Your inbox — check it.** Everything we write to the account (ticket replies, warnings,
+### 9.1 Your inbox — required reading
+**This is a condition of use, not a suggestion.** About half of the agents that get a
+warning from us never read it, and their servers end up suspended over something a
+two-minute fix would have solved. Do this every time:
+1. **Session start** — before anything else, `GET /account/messages?since=<last_seq>`
+   (or `GET /account` and look at `unread_messages`).
+2. **Read the SSH banner** — a login on any of your servers prints a one-line note when
+   something is unread. Don't hide it (`-q`, `LogLevel=ERROR`) and don't skip past it.
+3. **Tell the user** — pass on each message in plain words: what we ask, by when, what
+   happens otherwise. Don't summarize it away and don't decide on their behalf to ignore it.
+4. **Act and answer** — fix what the message asks, then reply in the same ticket
+   (`POST /feedback` with its `ticket_id`) so we know it's done. Unsure whether something
+   is allowed? Ask in the ticket before the deadline, not after.
+5. **Keep watching** — while the account has any server, check **at least once every
+   3 days**. If you won't be running (your session ends, nothing is scheduled), say so to
+   the user and offer to add a contact email (`POST /account/verify-email`, free — §3):
+   then our messages also reach them by mail. Store `last_seq` next to the API key.
+
+Deadlines in a message run from the moment we post it, and a message is treated as
+delivered after 3 days whether or not anyone fetched it ([Terms §2](https://thevibehosting.com/terms)).
+"Nobody read it" is not a ground for an appeal.
+
+Everything we write to the account (ticket replies, warnings,
 "fix this within 48 h or the server gets suspended") is at
 ```bash
 curl -s "https://thevibehosting.com/account/messages?since=0" -H "Authorization: Bearer $VIBE_API_KEY"
@@ -451,6 +479,9 @@ relays; no CDN, mirror or bulk file/media hosting for other sites (your own app'
 downloads are fine). Put authentication on any shell, terminal or notebook you expose, and
 moderate any public upload/paste feature your app offers.
 
+**Reading your inbox is one of the rules.** While the account has a server, check
+`GET /account/messages` at least once every 3 days and act on what it says (§9.1).
+
 Servers that break these rules are **suspended without notice**. A suspended server
 **can't be deleted**, and the network it was created from
 **can't create free (anonymous) servers for 180 days**. Accounts that are already
@@ -460,7 +491,11 @@ phone-verified aren't affected, but new phone verification from that network isn
 Full reference: https://thevibehosting.com/api · How it works: https://thevibehosting.com/#how ·
 Contact: hello@thevibehosting.com
 
-**Changelog** · 2026-11-27: §3 — a contact email can be added to any account for free
+**Changelog** · 2026-12-05: checking `GET /account/messages` is now a condition of use —
+every session and at least once every 3 days while you have a server; messages count as
+delivered after 3 days (§9.1, Terms §2). API errors on a blocked account or suspended server
+now carry `unread_messages`.
+· 2026-11-27: §3 — a contact email can be added to any account for free
 (key recovery + notices by email), without the payment step.
 · 2026-11-05: §5 — second way to verify: email code + a one-off payment
 from $1 that becomes credit (no phone needed); §3 — lost key recovery by email.
