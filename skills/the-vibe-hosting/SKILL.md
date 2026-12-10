@@ -202,9 +202,10 @@ rsync -az --exclude .git --exclude '.env*' --exclude node_modules \
 - **Public by default:** anyone can open your subdomain. Turn off debug modes, don't
   expose admin routes without auth, and don't deploy real user data the user hasn't
   agreed to put here.
-- **Backups:** we make backups, but we do not guarantee that they are available, complete or
-  restorable. Keep your own backup of everything on the server, in a place outside
-  thevibehosting.com (Terms §6). Tell your user this before they put anything important here.
+- **Backups:** servers are backed up daily on a best-effort basis. We do not guarantee that a
+  backup is available, complete or restorable: keep your own backup of everything on the
+  server, in a place outside thevibehosting.com (Terms §6). Tell your user this before they
+  put anything important here.
 
 **Keep it light — you pay for the RAM you actually use (while awake):**
 A lean server stretches your free credit a long way, and a small one runs free nonstop:
@@ -491,8 +492,8 @@ phone-verified aren't affected, but new phone verification from that network isn
 Full reference: https://thevibehosting.com/api · How it works: https://thevibehosting.com/#how ·
 Contact: hello@thevibehosting.com
 
-**Changelog** · 2026-12-10: backups are not guaranteed — keep your own copy of everything
-outside thevibehosting.com (Terms §6).
+**Changelog** · 2026-12-10: backups are daily but best effort, not guaranteed — keep your own
+copy of everything outside thevibehosting.com (Terms §6).
 · 2026-12-05: checking `GET /account/messages` is now a condition of use —
 every session and at least once every 3 days while you have a server; messages count as
 delivered after 3 days (§9.1, Terms §2). API errors on a blocked account or suspended server
