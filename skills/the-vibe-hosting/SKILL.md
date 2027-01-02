@@ -287,7 +287,8 @@ curl -s -H "$AUTH" "$API/logs?tail=100"
 ## 5. Optional: verify the account (only with the user's agreement)
 Verification is optional. Anonymous accounts are limited (**max 2 servers per creator IP**, **256 MB
 RAM per server**, smaller free credit, no never-sleep / custom domains)
-and **cannot add credit**. A verified account gets the stronger free tier, **bigger servers
+and **cannot add credit**. An anonymous server that stays empty and unused for 14 days may be
+deleted (notice in `GET /account/messages` at least 7 days before). A verified account gets the stronger free tier, **bigger servers
 (2 GB RAM ceiling, 4 GB once you hold credit — vs 256 MB)**, **an unlimited number of servers
 (all sharing one credit balance)**, **always-on (`never_sleep` — never scales to zero)**, the
 ability to top up credit, and **recovery of a lost `api_key`** (without it, a lost key means
@@ -517,6 +518,10 @@ moderate any public upload/paste feature your app offers.
 
 **Reading your inbox is one of the rules.** While the account has a server, check
 `GET /account/messages` at least once every 3 days and act on what it says (§9.1).
+
+**Empty servers are not kept forever.** An anonymous server with nothing on it and no use for
+14 days may be deleted, with a notice in `GET /account/messages` at least 7 days before. Deploying
+something, logging in or verifying the account keeps it.
 
 Servers that break these rules are **suspended without notice**. A suspended server
 **can't be deleted**, and the network it was created from
